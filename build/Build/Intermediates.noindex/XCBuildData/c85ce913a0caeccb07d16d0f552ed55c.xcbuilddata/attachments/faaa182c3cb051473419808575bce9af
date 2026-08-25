@@ -1,0 +1,28 @@
+{
+  "" : {
+    "diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/KlikRecord-master.dia",
+    "emit-module-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/KlikRecord-master-emit-module.d",
+    "emit-module-diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/KlikRecord-master-emit-module.dia",
+    "swift-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/KlikRecord-master.swiftdeps"
+  },
+  "/Users/jordiklavers/Documents/Coding/klik/klik-record/KlikRecord/App.swift" : {
+    "const-values" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/App.swiftconstvalues",
+    "dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/App.d",
+    "diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/App.dia",
+    "index-unit-output-path" : "/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/App.o",
+    "llvm-bc" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/App.bc",
+    "object" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/App.o",
+    "swift-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/App.swiftdeps",
+    "swiftmodule" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/App~partial.swiftmodule"
+  },
+  "/Users/jordiklavers/Documents/Coding/klik/klik-record/KlikRecord/KlikPinMotion.swift" : {
+    "const-values" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/KlikPinMotion.swiftconstvalues",
+    "dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/KlikPinMotion.d",
+    "diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/KlikPinMotion.dia",
+    "index-unit-output-path" : "/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/KlikPinMotion.o",
+    "llvm-bc" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/KlikPinMotion.bc",
+    "object" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/KlikPinMotion.o",
+    "swift-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/KlikPinMotion.swiftdeps",
+    "swiftmodule" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikRecord.build/Debug-iphoneos/KlikRecord.build/Objects-normal/arm64/KlikPinMotion~partial.swiftmodule"
+  }
+}

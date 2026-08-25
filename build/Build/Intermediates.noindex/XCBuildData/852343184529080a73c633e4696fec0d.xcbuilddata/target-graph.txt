@@ -1,0 +1,6 @@
+Target dependency graph (3 targets)
+Target 'KlikRecord' in project 'KlikRecord'
+➜ Explicit dependency on target 'KlikCore' in project 'KlikCore'
+Target 'KlikCore' in project 'KlikCore'
+➜ Explicit dependency on target 'KlikCore' in project 'KlikCore'
+Target 'KlikCore' in project 'KlikCore' (no dependencies)

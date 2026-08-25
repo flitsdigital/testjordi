@@ -1,0 +1,230 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Rep Monitor</title>
+<style>
+  :root {
+    --bg: #f6f6f4; --panel: #fff; --ink: #1a1a18; --dim: #6b6b66;
+    --line: #dcdcd6; --up: #2f7d4f; --down: #b1523a; --acc: #4a6fa5; --vel: #c58a2e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16171a; --panel: #1e2024; --ink: #e9e9e6; --dim: #8d8d88;
+      --line: #2e3137; --up: #5fbe86; --down: #e08268; --acc: #7aa5db; --vel: #e0b25f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 20px; background: var(--bg); color: var(--ink);
+    font: 15px/1.5 ui-sans-serif, -apple-system, system-ui, sans-serif;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 14px; }
+  header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1 { font-size: 17px; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+  button {
+    font: inherit; padding: 7px 14px; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+  }
+  button:hover:not(:disabled) { border-color: var(--dim); }
+  button:disabled { opacity: 0.4; cursor: default; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 16px; }
+  .stat .k { font-size: 12px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat .v { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  #reps .v { font-size: 64px; line-height: 1.05; }
+  #reps.pulse .v { color: var(--up); }
+  .dir-up { color: var(--up); } .dir-down { color: var(--down); }
+  .warn { color: var(--down); }
+  canvas { width: 100%; height: 150px; display: block; }
+  .chart + .chart { margin-top: 10px; }
+  .label { font-size: 12px; color: var(--dim); margin-bottom: 4px; }
+  #log {
+    font: 12px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--dim);
+    max-height: 130px; overflow-y: auto; white-space: pre-wrap; margin: 0;
+  }
+  .hint { font-size: 13px; color: var(--dim); }
+  code { font: 12px ui-monospace, Menlo, monospace; background: var(--bg); padding: 1px 5px; border-radius: 4px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Rep Monitor</h1>
+    <button id="connect">Verbinden</button>
+    <button id="reset" disabled>Reset (R)</button>
+    <span class="hint" id="state">niet verbonden</span>
+  </header>
+
+  <div class="panel stats">
+    <div class="stat" id="reps"><div class="k">Reps</div><div class="v">0</div></div>
+    <div class="stat"><div class="k">Richting</div><div class="v" id="dir">—</div></div>
+    <div class="stat"><div class="k">Snelheid</div><div class="v" id="vel">0.000</div></div>
+    <div class="stat"><div class="k">Lussnelheid</div><div class="v" id="hz">—</div></div>
+  </div>
+
+  <div class="panel">
+    <div class="chart">
+      <div class="label">verticale versnelling — m/s²</div>
+      <canvas id="cacc"></canvas>
+    </div>
+    <div class="chart">
+      <div class="label">snelheidsproxy — teken is wat telt, nul is de streep</div>
+      <canvas id="cvel"></canvas>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="label">seriële meldingen</div>
+    <pre id="log">Chrome of Edge, XIAO via USB. Werkt de knop niet, serveer dit bestand dan
+even lokaal: python3 -m http.server, en open http://localhost:8000/rep-monitor.html</pre>
+  </div>
+</div>
+
+<script>
+const N = 500;                       // ~10 s bij 50 regels/s
+const acc = new Float32Array(N), vel = new Float32Array(N);
+const dir = new Int8Array(N), rep = new Uint8Array(N);
+let head = 0, filled = 0;
+let port, reader, keepReading = false;
+
+const $ = id => document.getElementById(id);
+const log = t => { const l = $('log'); l.textContent += '\n' + t; l.scrollTop = l.scrollHeight; };
+
+$('connect').onclick = () => (port ? disconnect() : connect());
+$('reset').onclick = send.bind(null, 'R\n');
+
+async function connect() {
+  if (!('serial' in navigator)) {
+    $('state').innerHTML = '<span class="warn">Web Serial ontbreekt — gebruik Chrome of Edge</span>';
+    return;
+  }
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 115200 });
+  } catch (e) { port = null; log('verbinden mislukt: ' + e.message); return; }
+
+  $('connect').textContent = 'Verbreken';
+  $('reset').disabled = false;
+  $('state').textContent = 'verbonden';
+  keepReading = true;
+  read();
+}
+
+async function disconnect() {
+  keepReading = false;
+  try { await reader?.cancel(); } catch {}
+  try { await port?.close(); } catch {}
+  port = null;
+  $('connect').textContent = 'Verbinden';
+  $('reset').disabled = true;
+  $('state').textContent = 'niet verbonden';
+}
+
+async function send(text) {
+  if (!port?.writable) return;
+  const w = port.writable.getWriter();
+  await w.write(new TextEncoder().encode(text));
+  w.releaseLock();
+}
+
+async function read() {
+  const decoder = new TextDecoderStream();
+  port.readable.pipeTo(decoder.writable).catch(() => {});
+  reader = decoder.readable.getReader();
+  let buffer = '';
+  while (keepReading) {
+    let out;
+    try { out = await reader.read(); } catch { break; }
+    if (out.done) break;
+    buffer += out.value;
+    let i;
+    while ((i = buffer.indexOf('\n')) >= 0) {
+      handle(buffer.slice(0, i).trim());
+      buffer = buffer.slice(i + 1);
+    }
+  }
+}
+
+// Datareels zien er zo uit: acc:0.412 vel:-0.083 dir:-1 rep:0 count:7 hz:207
+// Al het andere is een melding uit de firmware en gaat naar het log.
+function handle(line) {
+  if (!line) return;
+  if (!line.startsWith('acc:')) { log(line); return; }
+
+  const f = {};
+  for (const part of line.split(' ')) {
+    const [k, v] = part.split(':');
+    if (k && v !== undefined) f[k] = parseFloat(v);
+  }
+
+  acc[head] = f.acc; vel[head] = f.vel;
+  dir[head] = f.dir; rep[head] = f.rep;
+  head = (head + 1) % N;
+  filled = Math.min(filled + 1, N);
+
+  $('reps').querySelector('.v').textContent = f.count;
+  $('reps').classList.toggle('pulse', f.rep === 1);
+  $('vel').textContent = f.vel.toFixed(3);
+
+  const d = $('dir');
+  d.textContent = f.dir > 0 ? '↑ omhoog' : f.dir < 0 ? '↓ omlaag' : '—';
+  d.className = 'v ' + (f.dir > 0 ? 'dir-up' : f.dir < 0 ? 'dir-down' : '');
+
+  // De filterconstantes zijn per sample voor 208 Hz gekozen. Zakt de lus ver
+  // daaronder, dan gedragen ze zich anders dan bedoeld.
+  const hz = $('hz');
+  hz.textContent = Math.round(f.hz) + ' Hz';
+  hz.className = 'v' + (f.hz < 170 ? ' warn' : '');
+}
+
+// ------------------------------------------------------------
+//  Tekenen
+// ------------------------------------------------------------
+function draw(canvas, data, colorVar) {
+  const dpr = devicePixelRatio || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (canvas.width !== w * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+
+  const c = canvas.getContext('2d');
+  const css = getComputedStyle(document.documentElement);
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.clearRect(0, 0, w, h);
+
+  // Schaal op wat er nu in beeld staat, met een bodem zodat rust niet uitvergroot.
+  let peak = 0.15;
+  for (let i = 0; i < filled; i++) peak = Math.max(peak, Math.abs(data[i]));
+  const y = v => h / 2 - (v / peak) * (h / 2 - 8);
+
+  // Nullijn en rep-markeringen.
+  c.strokeStyle = css.getPropertyValue('--line'); c.lineWidth = 1;
+  c.beginPath(); c.moveTo(0, h / 2); c.lineTo(w, h / 2); c.stroke();
+
+  const start = filled < N ? 0 : head;
+  for (let i = 0; i < filled; i++) {
+    if (!rep[(start + i) % N]) continue;
+    const x = (i / (filled - 1)) * w;
+    c.strokeStyle = css.getPropertyValue('--up');
+    c.globalAlpha = 0.35;
+    c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke();
+    c.globalAlpha = 1;
+  }
+
+  c.strokeStyle = css.getPropertyValue(colorVar);
+  c.lineWidth = 1.5;
+  c.beginPath();
+  for (let i = 0; i < filled; i++) {
+    const x = (i / (filled - 1)) * w;
+    const v = y(data[(start + i) % N]);
+    i ? c.lineTo(x, v) : c.moveTo(x, v);
+  }
+  c.stroke();
+
+  c.fillStyle = css.getPropertyValue('--dim');
+  c.font = '11px ui-monospace, Menlo, monospace';
+  c.fillText('±' + peak.toFixed(2), 6, 14);
+}
+
+(function frame() {
+  draw($('cacc'), acc, '--acc');
+  draw($('cvel'), vel, '--vel');
+  requestAnimationFrame(frame);
+})();
+</script>

@@ -1,0 +1,88 @@
+{
+  "" : {
+    "diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/KlikCore-master.dia",
+    "emit-module-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/KlikCore-master-emit-module.d",
+    "emit-module-diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/KlikCore-master-emit-module.dia",
+    "swift-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/KlikCore-master.swiftdeps"
+  },
+  "/Users/jordiklavers/Documents/Coding/klik/klik-app-test-alpha/packages/KlikCore/Sources/KlikCore/Madgwick.swift" : {
+    "const-values" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Madgwick.swiftconstvalues",
+    "dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Madgwick.d",
+    "diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Madgwick.dia",
+    "index-unit-output-path" : "/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Madgwick.o",
+    "llvm-bc" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Madgwick.bc",
+    "object" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Madgwick.o",
+    "swift-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Madgwick.swiftdeps",
+    "swiftmodule" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Madgwick~partial.swiftmodule"
+  },
+  "/Users/jordiklavers/Documents/Coding/klik/klik-app-test-alpha/packages/KlikCore/Sources/KlikCore/MotionSource.swift" : {
+    "const-values" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MotionSource.swiftconstvalues",
+    "dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MotionSource.d",
+    "diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MotionSource.dia",
+    "index-unit-output-path" : "/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MotionSource.o",
+    "llvm-bc" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MotionSource.bc",
+    "object" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MotionSource.o",
+    "swift-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MotionSource.swiftdeps",
+    "swiftmodule" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MotionSource~partial.swiftmodule"
+  },
+  "/Users/jordiklavers/Documents/Coding/klik/klik-app-test-alpha/packages/KlikCore/Sources/KlikCore/MovementDirection.swift" : {
+    "const-values" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MovementDirection.swiftconstvalues",
+    "dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MovementDirection.d",
+    "diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MovementDirection.dia",
+    "index-unit-output-path" : "/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MovementDirection.o",
+    "llvm-bc" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MovementDirection.bc",
+    "object" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MovementDirection.o",
+    "swift-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MovementDirection.swiftdeps",
+    "swiftmodule" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/MovementDirection~partial.swiftmodule"
+  },
+  "/Users/jordiklavers/Documents/Coding/klik/klik-app-test-alpha/packages/KlikCore/Sources/KlikCore/PinDecoder.swift" : {
+    "const-values" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/PinDecoder.swiftconstvalues",
+    "dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/PinDecoder.d",
+    "diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/PinDecoder.dia",
+    "index-unit-output-path" : "/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/PinDecoder.o",
+    "llvm-bc" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/PinDecoder.bc",
+    "object" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/PinDecoder.o",
+    "swift-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/PinDecoder.swiftdeps",
+    "swiftmodule" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/PinDecoder~partial.swiftmodule"
+  },
+  "/Users/jordiklavers/Documents/Coding/klik/klik-app-test-alpha/packages/KlikCore/Sources/KlikCore/Recording.swift" : {
+    "const-values" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Recording.swiftconstvalues",
+    "dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Recording.d",
+    "diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Recording.dia",
+    "index-unit-output-path" : "/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Recording.o",
+    "llvm-bc" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Recording.bc",
+    "object" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Recording.o",
+    "swift-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Recording.swiftdeps",
+    "swiftmodule" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/Recording~partial.swiftmodule"
+  },
+  "/Users/jordiklavers/Documents/Coding/klik/klik-app-test-alpha/packages/KlikCore/Sources/KlikCore/RepDetector.swift" : {
+    "const-values" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepDetector.swiftconstvalues",
+    "dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepDetector.d",
+    "diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepDetector.dia",
+    "index-unit-output-path" : "/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepDetector.o",
+    "llvm-bc" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepDetector.bc",
+    "object" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepDetector.o",
+    "swift-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepDetector.swiftdeps",
+    "swiftmodule" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepDetector~partial.swiftmodule"
+  },
+  "/Users/jordiklavers/Documents/Coding/klik/klik-app-test-alpha/packages/KlikCore/Sources/KlikCore/RepPipeline.swift" : {
+    "const-values" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepPipeline.swiftconstvalues",
+    "dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepPipeline.d",
+    "diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepPipeline.dia",
+    "index-unit-output-path" : "/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepPipeline.o",
+    "llvm-bc" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepPipeline.bc",
+    "object" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepPipeline.o",
+    "swift-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepPipeline.swiftdeps",
+    "swiftmodule" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/RepPipeline~partial.swiftmodule"
+  },
+  "/Users/jordiklavers/Documents/Coding/klik/klik-app-test-alpha/packages/KlikCore/Sources/KlikCore/ReplayMotion.swift" : {
+    "const-values" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/ReplayMotion.swiftconstvalues",
+    "dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/ReplayMotion.d",
+    "diagnostics" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/ReplayMotion.dia",
+    "index-unit-output-path" : "/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/ReplayMotion.o",
+    "llvm-bc" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/ReplayMotion.bc",
+    "object" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/ReplayMotion.o",
+    "swift-dependencies" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/ReplayMotion.swiftdeps",
+    "swiftmodule" : "/Users/jordiklavers/Documents/Coding/klik/klik-record/build/Build/Intermediates.noindex/KlikCore.build/Debug-iphoneos/KlikCore.build/Objects-normal/arm64/ReplayMotion~partial.swiftmodule"
+  }
+}

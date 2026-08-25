@@ -1,0 +1,4 @@
+module KlikCore {
+header "KlikCore-Swift.h"
+export *
+}
