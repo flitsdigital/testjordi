@@ -8,10 +8,16 @@ struct KlikRecordApp: App {
     var body: some Scene { WindowGroup { MeterView() } }
 }
 
-/// Eén punt in een van de twee grafieken.
+/// Eén punt in een van de grafieken.
 struct Punt: Hashable {
     let t: Double
     let waarde: Double
+}
+
+/// Eén punt van de hoogtecurve van een rep.
+struct Hoogte: Hashable {
+    let t: Double
+    let cm: Double
 }
 
 // MARK: - Meten
@@ -32,6 +38,8 @@ final class Meter: ObservableObject {
     @Published private(set) var gekalibreerd = false
     @Published private(set) var laatsteRep: RepMetrics?
     @Published private(set) var romVerlies: Double?
+    @Published private(set) var repLijst: [RepMetrics] = []
+    @Published private(set) var pad: [Hoogte] = []
     @Published private(set) var hz = 0.0
     @Published private(set) var acc: [Punt] = []
     @Published private(set) var vel: [Punt] = []
@@ -51,7 +59,14 @@ final class Meter: ObservableObject {
     private var begonnen = Date()
     private var taak: Task<Void, Never>?
     private var ontvangen = 0
-    private var laatsteT = 0.0
+    /// Voor de Hz-meter: een lopend venster van één seconde. Een gemiddelde over
+    /// de hele stroom zakt permanent weg zodra de verbinding even wegvalt, en
+    /// dan lijkt een gezonde 100 Hz ineens 8 Hz.
+    private var vensterStart: TimeInterval?
+    private var vensterTeller = 0
+    /// Tijd van de eerste sample ván de opname. De stroom loopt al vanaf het
+    /// verbinden, dus `s.t` staat allang niet meer op nul als je op start drukt.
+    private var opnameT0: TimeInterval?
 
     /// Zoveel punten blijven er in beeld: 30 s bij tien punten per seconde.
     private let venster = 300
@@ -74,11 +89,19 @@ final class Meter: ObservableObject {
     private func verwerk(_ s: Sample) {
         keten.ingest(raw: s)
         ontvangen += 1
-        laatsteT = s.t
+
+        let begin = vensterStart ?? { vensterStart = s.t; return s.t }()
+        vensterTeller += 1
+        if s.t - begin >= 1 {
+            hz = Double(vensterTeller) / (s.t - begin)
+            vensterStart = s.t
+            vensterTeller = 0
+        }
 
         if neemtOp {
+            let t0 = opnameT0 ?? { opnameT0 = s.t; return s.t }()
             regels.append(String(format: "%d,%.4f,%.4f,%.4f,%.2f,%.2f,%.2f",
-                                 Int((s.t * 1000).rounded()), s.ax, s.ay, s.az, s.gx, s.gy, s.gz))
+                                 Int(((s.t - t0) * 1000).rounded()), s.ax, s.ay, s.az, s.gx, s.gy, s.gz))
         }
 
         // ponytail: scherm en grafiek op 10 Hz. Op 100 Hz loopt SwiftUI achter de data aan.
@@ -87,11 +110,14 @@ final class Meter: ObservableObject {
         reps = keten.count
         laatsteRep = keten.reps.last
         romVerlies = keten.romDrop
+        if repLijst.count != keten.count {
+            repLijst = keten.reps
+            pad = keten.lastRepPath.map { Hoogte(t: $0.t, cm: $0.cm) }
+        }
         richting = keten.direction
         snelheid = keten.velocity
         versnelling = keten.verticalAcceleration
         gekalibreerd = keten.isCalibrated
-        hz = s.t > 0 ? Double(ontvangen) / s.t : 0
 
         acc.append(Punt(t: s.t, waarde: keten.verticalAcceleration))
         vel.append(Punt(t: s.t, waarde: keten.velocity))
@@ -99,7 +125,7 @@ final class Meter: ObservableObject {
 
         if neemtOp {
             samples = regels.count - 1
-            duur = s.t
+            duur = s.t - (opnameT0 ?? s.t)
         }
     }
 
@@ -107,12 +133,13 @@ final class Meter: ObservableObject {
     func nulstellen() {
         keten = RepPipeline()
         reps = 0; richting = .unknown; snelheid = 0; versnelling = 0; gekalibreerd = false
-        acc = []; vel = []; laatsteRep = nil; romVerlies = nil
+        acc = []; vel = []; laatsteRep = nil; romVerlies = nil; repLijst = []; pad = []
     }
 
     func startOpname() {
         regels = ["t_ms,ax,ay,az,gx,gy,gz"]
         samples = 0; duur = 0; bestand = nil; fout = nil
+        opnameT0 = nil
         begonnen = Date()
         neemtOp = true
     }
@@ -237,22 +264,63 @@ struct MeterView: View {
             LabeledContent("heen / terug",
                            value: String(format: "%.0f / %.0f cm", rep.firstDistance, rep.secondDistance))
                 .monospacedDigit()
-            LabeledContent("verschil") {
-                Text(String(format: "%.0f%%", rep.asymmetry * 100))
-                    .monospacedDigit()
-                    .foregroundStyle(rep.asymmetry > 0.2 ? .red : .secondary)
-            }
-            if rep.asymmetry > 0.2 {
-                Text("Heen en terug schelen te veel — dit getal is drift, geen afstand.")
-                    .font(.footnote).foregroundStyle(.red)
-            }
             if let verlies = meter.romVerlies {
                 LabeledContent("ROM-verlies", value: String(format: "%+.0f%%", -verlies * 100))
                     .monospacedDigit()
             }
+            hoogteCurve(rep)
+            romPerRep
         } else {
             Text("Nog geen rep").foregroundStyle(.secondary)
         }
+    }
+
+    /// De hoogte van de laatste rep, met de starthoogte als streep erdoorheen.
+    ///
+    /// Heen en terug zijn dezelfde afstand, dus de curve hóórt terug te komen
+    /// waar hij begon. Doet hij dat niet, dan is dat gat je meetfout — en die
+    /// zie je hier direct, in plaats van hem te moeten afleiden uit een getal.
+    private func hoogteCurve(_ rep: RepMetrics) -> some View {
+        let sluit = meter.pad.last?.cm ?? 0
+        let goed = rep.asymmetry <= 0.2
+        return VStack(alignment: .leading, spacing: 4) {
+            Text("hoogte laatste rep — cm").font(.caption).foregroundStyle(.secondary)
+            Chart {
+                ForEach(meter.pad, id: \.self) { p in
+                    LineMark(x: .value("s", p.t), y: .value("cm", p.cm))
+                        .foregroundStyle(goed ? Color.accentColor : .red)
+                }
+                RuleMark(y: .value("start", 0))
+                    .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))
+                    .foregroundStyle(.secondary)
+            }
+            .frame(height: 150)
+            Text(goed
+                 ? String(format: "sluit op %+.0f cm — bruikbaar", sluit)
+                 : String(format: "sluit op %+.0f cm van de start — dit is drift, geen afstand", sluit))
+                .font(.footnote)
+                .foregroundStyle(goed ? Color.secondary : Color.red)
+        }
+        .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
+    }
+
+    /// ROM per rep over de set. De balk is het gemiddelde, de twee stippen zijn
+    /// heen en terug: liggen die ver uit elkaar, dan zegt de balk niets.
+    private var romPerRep: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text("ROM per rep — cm").font(.caption).foregroundStyle(.secondary)
+            Chart(meter.repLijst, id: \.index) { r in
+                BarMark(x: .value("rep", r.index), y: .value("cm", r.rom), width: .fixed(14))
+                    .foregroundStyle(r.asymmetry > 0.2 ? Color.red.opacity(0.3) : Color.accentColor.opacity(0.5))
+                PointMark(x: .value("rep", r.index), y: .value("heen", r.firstDistance))
+                    .symbolSize(28).foregroundStyle(.secondary)
+                PointMark(x: .value("rep", r.index), y: .value("terug", r.secondDistance))
+                    .symbolSize(28).foregroundStyle(.secondary)
+            }
+            .chartXAxis { AxisMarks(values: .automatic(desiredCount: 8)) }
+            .frame(height: 130)
+        }
+        .listRowInsets(EdgeInsets(top: 10, leading: 16, bottom: 10, trailing: 16))
     }
 
     @ViewBuilder private var grafieken: some View {
